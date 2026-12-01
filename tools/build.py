@@ -170,7 +170,7 @@ THEMES = [
     ("spirit", "Spiritual practices", [
         "order-of-the-meridian", "six-rites", "sigil-studio", "divinatory-os", "breath", "dream",
         "bardo", "the-oracle-lab", "geomancy", "pgm-diagrams", "prayer-coin", "diagram-studio",
-        "the-rev"]),
+        "the-rev", "paredros"]),
     ("music", "Music", [
         "diagrammatic-immanence", "sounds-like", "monochord", "newmusic", "palimpsest-studio"]),
     ("plant", "Plant medicine", [

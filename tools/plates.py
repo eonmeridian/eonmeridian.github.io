@@ -183,6 +183,7 @@ PLATES = [
     ("herbal-theurgy", "PLANT / OPERATION / DIAGRAM", "THEURGY 01", "orbit"),
     ("herbal-medicine-for-self-sovereignty", "BODY / NETWORK / MEDICINE", "TALK 01", "lattice"),
     ("cultivation-station", "SEED / BED / SESSION", "STATION 01", "strata"),
+    ("paredros", "ASSISTANT / WORKFLOW / REPOSITORY", "COURSE 04", "lattice"),
 
 ]
 
