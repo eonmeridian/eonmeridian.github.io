@@ -4,7 +4,7 @@ title = "Paredros"
 sub = "Working with Machine Assistants"
 year = "2026–"
 medium = "curriculum"
-blurb = "A curriculum on working with assistants and agents, named for the spell in PGM I.42–195 for acquiring an assistant, and for the paredros in Cortázar's 62: A Model Kit."
+blurb = "A curriculum on working with assistants and agents, named for the paredros in Julio Cortázar's 62: A Model Kit."
 # source: researcher/research/projects/paredros/index.md:14-15 (name, subject; Cortázar: Eon 2026-12-02); index.md:3 (2026)
 
 [[images]]
@@ -26,7 +26,7 @@ label = "Licence"
 value = "Course materials CC BY-SA 4.0"
 # source: code/desk/briefs/paredros-prompt.md:374
 +++
-A curriculum on working with assistants and agents. It is named for the *paredros* of PGM I.42–195, the spell for acquiring an assistant, and for the paredros in Julio Cortázar's *62: A Model Kit*.
+A curriculum on working with assistants and agents. It is named for the paredros in Julio Cortázar's *62: A Model Kit*.
 <!-- source: researcher/research/projects/paredros/index.md:14-15 -->
 
 ## Audiences
@@ -41,7 +41,7 @@ One body of material in three forms: a workshop series, a semester course and an
 
 ## Strands
 
-Beyond building with assistants, the course has two strands: philosophical issues, and decentralized technology (mesh networks, local models, hardware a community owns). The plan frames them with the rite the course is named for: summoning an assistant, giving it a task, changing what it may touch and where it lives, and giving it leave to depart.
+Beyond building with assistants, the course has two strands: philosophical issues, and decentralized technology (mesh networks, local models, hardware a community owns). The plan frames them with the rite for acquiring an assistant in PGM I.42–195: summoning an assistant, giving it a task, changing what it may touch and where it lives, and giving it leave to depart.
 <!-- source: researcher/research/projects/paredros/index.md:22-23; code/desk/briefs/paredros-prompt.md:74-84 -->
 
 ## Draws on
