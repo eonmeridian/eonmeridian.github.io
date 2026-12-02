@@ -4,8 +4,8 @@ title = "Paredros"
 sub = "Working with Machine Assistants"
 year = "2026–"
 medium = "curriculum"
-blurb = "A curriculum on working with assistants and agents, named for the spell in PGM I.42–195 for acquiring an assistant."
-# source: researcher/research/projects/paredros/index.md:14-15 (name, subject); index.md:3 (2026)
+blurb = "A curriculum on working with assistants and agents, named for the spell in PGM I.42–195 for acquiring an assistant, and for the paredros in Cortázar's 62: A Model Kit."
+# source: researcher/research/projects/paredros/index.md:14-15 (name, subject; Cortázar: Eon 2026-12-02); index.md:3 (2026)
 
 [[images]]
 src = "assets/img/plate-paredros.svg"
@@ -26,7 +26,7 @@ label = "Licence"
 value = "Course materials CC BY-SA 4.0"
 # source: code/desk/briefs/paredros-prompt.md:374
 +++
-A curriculum on working with assistants and agents. It is named for the *paredros* of PGM I.42–195, the spell for acquiring an assistant.
+A curriculum on working with assistants and agents. It is named for the *paredros* of PGM I.42–195, the spell for acquiring an assistant, and for the paredros in Julio Cortázar's *62: A Model Kit*.
 <!-- source: researcher/research/projects/paredros/index.md:14-15 -->
 
 ## Audiences
