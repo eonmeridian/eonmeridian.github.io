@@ -8,7 +8,8 @@ medium = "class"
 venue = "Libelulala, Woodstock, New York"
 blurb = "A four-week class in Woodstock on reading your own Human Design chart: Saturdays from January 23, 2027, at Libelulala."
 # source: Eon, 2026-12-09 (course copy, dates, venue, tuition, workbook, Module I only).
-# The session-by-session plan below is drafted from the module description; Eon to check.
+# The session-by-session plan below is drafted from the module description; kept as is (Eon 2026-12-09).
+# Payment: reserve by email, pay by Venmo or Zelle; handles go out by email, never on the page (Eon 2026-12-09).
 
 [[images]]
 src = "assets/img/plate-human-design.svg"
@@ -32,7 +33,7 @@ value = "Your birth date, exact birth time and place of birth"
 
 [[side]]
 label = "Enroll"
-value = "<a href=\"mailto:eon@eonmeridian.com?subject=Human%20Design\">eon@eonmeridian.com</a>"
+value = "Write to <a href=\"mailto:eon@eonmeridian.com?subject=Human%20Design\">eon@eonmeridian.com</a> to reserve a place, then pay by Venmo or Zelle to hold it"
 
 [[links]]
 label = "Enroll"
