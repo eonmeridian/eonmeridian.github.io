@@ -120,6 +120,8 @@ def load_works():
     works = {}
     for f in sorted((ROOT / "works").glob("*.md")):
         slug = f.stem
+        if slug.startswith("_"):  # _home.md and the like: front-page text, not a work
+            continue
         if cards.get(slug, {}).get("site", "page") == "page":
             works[slug] = _work(f, slug)
     for slug, fm in cards.items():
@@ -137,6 +139,50 @@ def load_works():
 
 P = load_works()
 
+HOME = ROOT / "works" / "_home.md"
+
+
+def home_sections(text):
+    """works/_home.md as [(heading, html)], one per "## " section, comments dropped."""
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    out = []
+    for chunk in re.split(r"(?m)^## ", text)[1:]:
+        head, _, body = chunk.partition("\n")
+        out.append((head.strip(), md.blocks(body)))
+    return out
+
+
+def sources():
+    """Every file a page is written from: [(slug, title, path)], front page first."""
+    out = [("index", "Front page (About and notices)", HOME)]
+    cards = _cards()
+    for f in sorted((ROOT / "works").glob("*.md")):
+        if not f.stem.startswith("_") and cards.get(f.stem, {}).get("site", "page") == "page":
+            out.append((f.stem, None, f))
+    for slug, fm in cards.items():
+        if fm.get("site") != "page":
+            continue
+        repo = pathlib.Path(fm.get("repo") or "none").expanduser()
+        card_dir = pathlib.Path(fm["_card_dir"])
+        if repo.is_dir() and (repo / "work.md").exists():
+            out = [o for o in out if o[0] != slug] + [(slug, None, repo / "work.md")]
+        elif (card_dir / "work.md").exists():
+            out = [o for o in out if o[0] != slug] + [(slug, None, card_dir / "work.md")]
+    titles = {d["slug"]: d["title"] for d in P}
+    return [(s, t or titles.get(s, s), p) for s, t, p in out]
+
+
+def write_sources():
+    """SOURCES.md (gitignored): each page and the file to edit for it, as vault-relative links."""
+    import os
+    rows = []
+    for slug, title, path in sources():
+        rel = os.path.relpath(path, ROOT)
+        rows.append(f"- [{title}]({rel.replace(' ', '%20')}): `{rel}`")
+    ROOT.joinpath("SOURCES.md").write_text(
+        "# Page sources\n\nEdit the file, save, and `python3 tools/edit.py` rebuilds the site. "
+        "Written by tools/build.py; not published.\n\n" + "\n".join(rows) + "\n")
+
 # The front page leads with six works and indexes the rest.
 FEATURED = [
     "order-of-the-meridian", "caer-stack", "evertunes",
@@ -151,9 +197,6 @@ VENUE_STRIP = [
 ]
 
 SUBSTACK = "https://eonmeridian.substack.com/"
-
-# Human Design enrollment. Email until Eon gives the payment/booking link (refundable to Jan 22).
-ENROLL = "mailto:eon@eonmeridian.com?subject=Human%20Design"
 
 # Works someone can open and use right now. Fly apps here stop when idle and start on a visit;
 # never list one whose fly.toml keeps a machine running (hauntology, as of 2026-11-02).
@@ -449,6 +492,24 @@ def build_index():
         write_rows.append(f'      <li><a href="projects/{slug}/">{pr["title"]}</a>'
                           f'<span>{" · ".join(x for x in (pr["year"], venue or pr["sub"]) if x)}</span></li>')
 
+    notices, about = [], ""
+    for head, body_html in home_sections(HOME.read_text()):
+        if head.lower() == "about":
+            about = body_html
+        else:
+            notices.append(f'    <section>\n    <h2>{md.inline(head)}</h2>\n    {body_html}\n    </section>')
+    home_html = ""
+    if notices:
+        home_html += ('  <div class="note notices" id="notices">\n' + "\n".join(notices) + "\n  </div>\n\n")
+    home_html += f"""  <section class="note about" id="about">
+    <h2>About</h2>
+    {about}
+    <p class="venues">Shown at {", ".join(VENUE_STRIP)}.</p>
+    <p class="contact">Get in touch: <a href="mailto:eon@eonmeridian.com">eon@eonmeridian.com</a>
+    <span class="place">Woodstock</span></p>
+  </section>
+"""
+
     body = f"""<script>document.documentElement.classList.add("js")</script>
 <main class="sheet">
 
@@ -475,28 +536,7 @@ def build_index():
     </ul>
   </section>
 
-  <section class="note course" id="course" aria-label="Human Design course">
-    <h2>Rave New Year 2027</h2>
-    <p><a href="projects/human-design/">The Psychotechnology of Human Design</a>, a
-    three-module course at Libelulala, Woodstock, begins Saturday, January 23.
-    <a href="{ENROLL}">Enroll</a></p>
-    <p class="aside">Not local: 60-minute tutorials, $250, through December 25.</p>
-  </section>
-
-  <section class="note about" id="about">
-    <h2>About</h2>
-    <p>I study and practice spiritual and embodied disciplines: Kundalini yoga, Sat Nam Rasayan,
-    tai chi, qigong, family constellation, human design, tarot, astrology and syncretic divination.
-    I work with plants and make herbal medicine. I trained in the three-year clinical program at
-    Arborvitae School of Traditional Herbalism, I am an herbalist at Mugworts Free Herbal
-    Clinic, and I have brought herbal medicine to O+ Festival, DWeb and Hackers On Planet Earth.
-    Herbal Theurgy, a book, class and talk, joins plant medicine and ritual. I also write and
-    compose. This site is an evolving record of that work.</p>
-    <p class="venues">Shown at {", ".join(VENUE_STRIP)}.</p>
-    <p class="contact">Get in touch: <a href="mailto:eon@eonmeridian.com">eon@eonmeridian.com</a>
-    <span class="place">Woodstock</span></p>
-  </section>
-
+{home_html}
 </main>
 <script>
 // The wide dial previews a work in its centre while a mouse rests on the title or the keyboard
@@ -620,6 +660,7 @@ if __name__ == "__main__":
             d.joinpath("index.html").unlink()
             d.rmdir()
             print(f"removed projects/{d.name}/ (no longer on the site)")
+    write_sources()
     print(f"index.html + {len(P)} project pages")
     problems = houserules.check_site()
     if problems:
