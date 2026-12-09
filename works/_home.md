@@ -12,7 +12,7 @@ never published.
 
 ## Rave New Year 2027
 
-[The Psychotechnology of Human Design](projects/human-design/), a three-module course at Libelulala, Woodstock, begins Saturday, January 23. [Enroll](mailto:eon@eonmeridian.com?subject=Human%20Design)
+[The Psychotechnology of Human Design](classes/human-design/), Module I: a four-week class on reading your own chart, at Libelulala, Woodstock, from Saturday, January 23. [Enroll](mailto:eon@eonmeridian.com?subject=Human%20Design)
 
 Not local: 60-minute tutorials, $250, through December 25.
 

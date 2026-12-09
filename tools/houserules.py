@@ -24,6 +24,9 @@ AI_TERMS = re.compile(
 # Folders an app publishes into the site by itself (build.py APPS); their own repos own them.
 APP_DIRS = {"correspondences"}
 
+# Folders the build writes pages into (a work's section in its work.md, projects by default).
+SECTIONS = ["projects", "classes"]
+
 
 def private_terms():
     f = HERE / ".houserules-private"
@@ -48,7 +51,8 @@ def check(name, text, terms=None):
 
 def check_site():
     pages = [ROOT / "index.html"] + sorted(
-        p for p in (ROOT / "projects").glob("*/index.html") if p.parent.name not in APP_DIRS)
+        p for sec in SECTIONS for p in (ROOT / sec).glob("*/index.html")
+        if p.parent.name not in APP_DIRS)
     problems = []
     for p in pages:
         problems += check(str(p.relative_to(ROOT)), p.read_text())

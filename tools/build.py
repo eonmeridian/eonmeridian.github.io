@@ -90,6 +90,9 @@ def _work(path, slug, repo=None):
     lead, prose = md.page_parts(body)
     pr = {k: head[k] for k in ("title", "sub", "year", "medium", "venue", "blurb", "card") if k in head}
     pr["slug"] = slug
+    # where the page is served: projects/<slug>/ by default; a class sets section = "classes"
+    pr["section"] = head.get("section", "projects")
+    pr["dir"] = f'{pr["section"]}/{slug}'
     pr["lead"], pr["prose"] = lead, prose
     pr.setdefault("blurb", re.split(r"(?<=[.!?])\s", re.sub(r"<[^>]+>", "", lead), maxsplit=1)[0])
 
@@ -388,7 +391,7 @@ def build_index():
             rows.append(
                 f'      <li class="w{flip}{" two" if len(lines) > 1 else ""}{" e" if ev else ""}" {st} '
                 f'data-s="{pr["slug"]}" data-img="{thumb}" data-alt="{esc(alt)}">'
-                f'<a href="projects/{pr["slug"]}/"><span class="t">{title}</span></a>{way}{ev}</li>')
+                f'<a href="{pr["dir"]}/"><span class="t">{title}</span></a>{way}{ev}</li>')
         st, flip = spoke(angle[("h", key)])
         sections.append(f"""    <section class="ch" id="{key}">
       <h2 class="{flip.strip()}" {st}>{label} <span>{len(works)}</span></h2>
@@ -436,7 +439,7 @@ def build_index():
         dx, dy = pt(a, WR_DOT, 0, 0)
         wdots.append(f'<circle class="{"lv" if way else "d"}" cx="{dx:.1f}" cy="{dy:.1f}" r="{4.6 if way else 3}"/>')
         wtexts.append(
-            f'<text data-a="{a:.2f}" data-h="projects/{x["slug"]}/" data-y="{esc(x["year"])}" '
+            f'<text data-a="{a:.2f}" data-h="{x["dir"]}/" data-y="{esc(x["year"])}" '
             f'data-th="{esc(THEME_OF[x["slug"]][1])}" data-o="{live_url}" data-ow="{way}"'
             f'{ext} x="{WR_T}" transform="rotate({a - 90:.2f})">'
             f'{html.escape(x["title"])}</text>')
@@ -479,7 +482,7 @@ def build_index():
         <svg class="bezel" viewBox="-300 -300 600 600" aria-hidden="true"><circle cy="-{WR_DOT}" r="9"/></svg>
       </div>
       <div class="read">
-        <a class="rt" href="projects/{w0["slug"]}/">{html.escape(w0["title"])}</a>
+        <a class="rt" href="{w0["dir"]}/">{html.escape(w0["title"])}</a>
         <p class="rm">{" · ".join(x for x in (w0["year"], THEME_OF[w0["slug"]][1]) if x)}</p>
         <a class="ro" href="{url0 or '#'}"{"" if way0 else " hidden"}>{way0} ↗</a>
       </div>
@@ -489,7 +492,7 @@ def build_index():
     for slug in WRITING:
         pr = by[slug]
         venue = flat_venue(pr)
-        write_rows.append(f'      <li><a href="projects/{slug}/">{pr["title"]}</a>'
+        write_rows.append(f'      <li><a href="{pr["dir"]}/">{pr["title"]}</a>'
                           f'<span>{" · ".join(x for x in (pr["year"], venue or pr["sub"]) if x)}</span></li>')
 
     notices, about = [], ""
@@ -599,16 +602,16 @@ def build_project(i, pr):
         for lbl, href in pr["links"])
 
     prev_p, next_p = P[i - 1] if i else None, P[i + 1] if i + 1 < len(P) else None
-    prev_html = (f'<a href="../{prev_p["slug"]}/">← {prev_p["title"]}</a>' if prev_p
+    prev_html = (f'<a href="../../{prev_p["dir"]}/">← {prev_p["title"]}</a>' if prev_p
                  else '<a href="../../index.html#work">← index</a>')
-    next_html = (f'<a href="../{next_p["slug"]}/">{next_p["title"]} →</a>' if next_p
+    next_html = (f'<a href="../../{next_p["dir"]}/">{next_p["title"]} →</a>' if next_p
                  else '<a href="../../index.html#work">index →</a>')
 
     body = f"""<main>
 
 <section class="proj-head">
   <div>
-    <div class="smallcaps">{pr['num']} / project</div>
+    <div class="smallcaps">{pr['num']} / {"class" if pr["section"] == "classes" else "project"}</div>
     <h1>{pr['title']}</h1>
     <div class="smallcaps" style="margin-top:9px">{pr['sub']}</div>
   </div>
@@ -641,7 +644,7 @@ def build_project(i, pr):
 
 </main>"""
 
-    d = ROOT / "projects" / pr["slug"]
+    d = ROOT / pr["dir"]
     d.mkdir(parents=True, exist_ok=True)
     d.joinpath("index.html").write_text(page(f"{pr['title']}: Eon Meridian", pr["blurb"], body,
         home="../../index.html", css="../../assets/site.css",
@@ -654,12 +657,12 @@ if __name__ == "__main__":
         build_project(i, pr)
     # A work that left the site (its card is no longer site: page) leaves no page behind.
     # Only folders holding nothing but a generated index.html are removed; app folders never.
-    keep = {pr["slug"] for pr in P} | houserules.APP_DIRS
-    for d in sorted((ROOT / "projects").iterdir()):
-        if d.is_dir() and d.name not in keep and [f.name for f in d.iterdir()] == ["index.html"]:
+    keep = {pr["dir"] for pr in P} | {f"projects/{a}" for a in houserules.APP_DIRS}
+    for d in sorted(p for s in houserules.SECTIONS for p in (ROOT / s).glob("*")):
+        if d.is_dir() and f"{d.parent.name}/{d.name}" not in keep and [f.name for f in d.iterdir()] == ["index.html"]:
             d.joinpath("index.html").unlink()
             d.rmdir()
-            print(f"removed projects/{d.name}/ (no longer on the site)")
+            print(f"removed {d.parent.name}/{d.name}/ (no longer on the site)")
     write_sources()
     print(f"index.html + {len(P)} project pages")
     problems = houserules.check_site()
