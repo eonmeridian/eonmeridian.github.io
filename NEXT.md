@@ -1,5 +1,26 @@
 # NEXT: caerjar.github.io
 
+## 2026-12-09 - next session: push the Human Design class when Eon says so (START HERE)
+
+Done this session (main, 6 commits ahead of origin, NOT pushed):
+- 2b3bb1b Human Design page + front-page notice (Rave New Year 2027, tutorials $250 to Dec 25)
+- dfcd44a hand editing: `python3 tools/edit.py` serves :8000 and rebuilds on save; front-page text in works/_home.md; SOURCES.md (gitignored) lists each page's source; tests in tools/test_edit.py
+- c1243ab class moved to classes/human-design (work.md `section = "classes"`), Module I only, week-by-week plan, workbook, "left for later"
+- df22935 enroll: reserve by email, pay by Venmo or Zelle (handles never on the page)
+- 2594ca8 top nav: home + substack only
+- add7c1e About: Family Constellations, martial arts, divination named, the Order, teaching; Libelulala in Shown at
+- Prompts: desk/briefs/human-design-prompt.md, desk/briefs/eonmeridian-look-prompt.md
+
+Left:
+1. On "push the site": ask Eon to predict the phone view of the notice (AskUserQuestion), then `git push`, then say which outcome happened.
+2. After Dec 25: in works/_home.md drop the tutorials line. After Jan 22: drop "Refundable up to Jan 22" in works/human-design.md. After Jan 23: notice says the class has begun, or gives Module II dates.
+3. Look and feel (monogram, IKB #002FA7, "herbal medicine" link to #plant): separate session from desk/briefs/eonmeridian-look-prompt.md; needs the monogram image file from Eon.
+4. A preview (tools/edit.py on :8000) may still be running from this session; stop it with Ctrl-C or `pkill -f tools/edit.py`.
+
+Waiting on Eon:
+- "push the site" (Eon said don't publish yet).
+- Module II and III dates; class-size number if one should show.
+
 ## 2026-12-09 - next session: push the look + Human Design when Eon says (START HERE)
 Done this session (not pushed):
 - 2a39470: EM monogram drawn as plain geometry by `tools/monogram.py` (writes assets/monogram.svg,
