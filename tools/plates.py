@@ -184,6 +184,7 @@ PLATES = [
     ("herbal-medicine-for-self-sovereignty", "BODY / NETWORK / MEDICINE", "TALK 01", "lattice"),
     ("cultivation-station", "SEED / BED / SESSION", "STATION 01", "strata"),
     ("paredros", "ASSISTANT / WORKFLOW / REPOSITORY", "COURSE 04", "lattice"),
+    ("human-design", "SELF / OTHER / COSMOS", "COURSE 01", "orbit"),
 
 ]
 

@@ -153,6 +153,9 @@ img,svg{max-width:100%}
 .note.about .contact a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;
   display:inline-block;padding:12px 0}
 .note.about .contact .place{display:block;white-space:nowrap}
+.note.course p{margin:6px 0 0;font:400 18px/1.45 var(--serif);max-width:38rem}
+.note.course a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding-block:12px}
+.note.course .aside{font-size:15px;color:var(--muted)}
 
 /* narrow: every link is at least 44px tall to the touch */
 @media all{
@@ -192,6 +195,9 @@ img,svg{max-width:100%}
   .note{margin:0;max-width:var(--col)}
   .note.events{display:block;grid-area:events;align-self:start;padding-top:2vh}
   .note.about{grid-area:about;align-self:end;padding-bottom:2vh}
+  .note.course{grid-area:events;align-self:end;padding-bottom:2vh}
+  .note.course p{font-size:16px}
+  .note.course .aside{font-size:14px}
   .note h2{font-size:18px}
   .note li{padding:5px 0}
   .note li a{font-size:16px;padding:1px 0;min-height:0;display:inline-block}

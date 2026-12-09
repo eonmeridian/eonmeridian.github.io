@@ -152,6 +152,9 @@ VENUE_STRIP = [
 
 SUBSTACK = "https://eonmeridian.substack.com/"
 
+# Human Design enrollment. Email until Eon gives the payment/booking link (refundable to Jan 22).
+ENROLL = "mailto:eon@eonmeridian.com?subject=Human%20Design"
+
 # Works someone can open and use right now. Fly apps here stop when idle and start on a visit;
 # never list one whose fly.toml keeps a machine running (hauntology, as of 2026-11-02).
 LIVE = {
@@ -170,7 +173,7 @@ THEMES = [
     ("spirit", "Spiritual practices", [
         "order-of-the-meridian", "six-rites", "sigil-studio", "divinatory-os", "breath", "dream",
         "bardo", "the-oracle-lab", "geomancy", "pgm-diagrams", "prayer-coin", "diagram-studio",
-        "the-rev", "paredros"]),
+        "the-rev", "paredros", "human-design"]),
     ("music", "Music", [
         "diagrammatic-immanence", "sounds-like", "monochord", "newmusic", "palimpsest-studio"]),
     ("plant", "Plant medicine", [
@@ -470,6 +473,14 @@ def build_index():
     <ul>
 {chr(10).join(write_rows)}
     </ul>
+  </section>
+
+  <section class="note course" id="course" aria-label="Human Design course">
+    <h2>Rave New Year 2027</h2>
+    <p><a href="projects/human-design/">The Psychotechnology of Human Design</a>, a
+    three-module course at Libelulala, Woodstock, begins Saturday, January 23.
+    <a href="{ENROLL}">Enroll</a></p>
+    <p class="aside">Not local: 60-minute tutorials, $250, through December 25.</p>
   </section>
 
   <section class="note about" id="about">
