@@ -15,8 +15,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 MAST = """<header class="mast">
   <div>
-    <a class="brand" href="{home}">EON MERIDIAN</a>
-    <div class="roles">spiritual practice · herbal medicine · writing · music</div>
+    <a class="brand" href="{home}"><img class="mono" src="{base}assets/monogram-mark.svg" alt="" width="40" height="40" />EON MERIDIAN</a>
+    <div class="roles">spiritual practice · <a href="{home}#plant">herbal medicine</a> · writing · music</div>
   </div>
   <nav class="nav">
     <a href="{home}">home</a>
@@ -516,7 +516,7 @@ def build_index():
   <div class="dial" id="work" style="--lh:{pitch:.3f}cqw">
     <div class="centre">
       <h1>Eon Meridian</h1>
-      <p class="roles-c">spiritual practice · herbal medicine · writing · music</p>
+      <p class="roles-c">spiritual practice · <a href="#plant">herbal medicine</a> · writing · music</p>
       <div class="slot">
         <figure class="lens" aria-hidden="true"><img alt="" /></figure>
       </div>

@@ -1,8 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" fill="#f3f0e8"/>
-  <g fill="none" stroke="#171715" stroke-width="1.4">
-    <circle cx="16" cy="16" r="11"/>
-    <circle cx="16" cy="16" r="5.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="EM">
+  <path fill="#efeadf" d="M7 0h226a7 7 0 0 1 7 7v226a7 7 0 0 1 -7 7h-226a7 7 0 0 1 -7 -7v-226a7 7 0 0 1 7 -7z"/>
+  <g fill="#002FA7">
+    <path fill-rule="evenodd" d="M7 0h226a7 7 0 0 1 7 7v226a7 7 0 0 1 -7 7h-226a7 7 0 0 1 -7 -7v-226a7 7 0 0 1 7 -7zM24 22h192a2 2 0 0 1 2 2v192a2 2 0 0 1 -2 2h-192a2 2 0 0 1 -2 -2v-192a2 2 0 0 1 2 -2z"/>
+    <path d="M43.5 70h17v100h-17z"/>
+    <path d="M43.5 70h56v15h-56z"/>
+    <path d="M43.5 112.5h51v15h-51z"/>
+    <path d="M43.5 155h56v15h-56z"/>
+    <path d="M112.5 70h17v100h-17z"/>
+    <path d="M179.5 70h17v100h-17z"/>
+    <path d="M112.5 70L131.54 70L154.5 124.67L177.46 70L196.5 70L154.5 170z"/>
   </g>
-  <circle cx="16" cy="16" r="2.4" fill="#171715"/>
 </svg>

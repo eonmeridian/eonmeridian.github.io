@@ -28,9 +28,12 @@ img,svg{max-width:100%}
 .smallcaps{font-size:12px;letter-spacing:.06em;color:var(--muted)}
 
 /* ---- masthead (work pages) ---- */
-.mast{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;align-items:baseline;
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;align-items:center;
       padding:6px 0 18px;margin-bottom:40px;border-bottom:1px solid var(--line)}
 .brand{font:400 22px/1 var(--serif);letter-spacing:.02em}
+.brand{display:inline-flex;align-items:center;gap:12px}
+.brand .mono{display:block;width:40px;height:40px}
+.roles a,.roles-c a{text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
 .roles{margin-top:6px;font-size:13px;color:var(--muted)}
 .nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}
 .nav a{padding:10px 0;display:inline-block}
