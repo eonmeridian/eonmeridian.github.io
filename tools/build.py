@@ -19,10 +19,7 @@ MAST = """<header class="mast">
     <div class="roles">spiritual practice · herbal medicine · writing · music</div>
   </div>
   <nav class="nav">
-    <a href="{home}#work">work</a>
-    <a href="{home}#live">live</a>
-    <a href="{home}#writing">writing</a>
-    <a href="{home}#about">about</a>
+    <a href="{home}">home</a>
     <a class="nav-out" href="https://eonmeridian.substack.com/">substack ↗</a>
   </nav>
 </header>"""
