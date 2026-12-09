@@ -515,7 +515,7 @@ def build_index():
 
   <div class="dial" id="work" style="--lh:{pitch:.3f}cqw">
     <div class="centre">
-      <h1>Eon Meridian</h1>
+      <h1><img class="mono" src="assets/monogram-mark.svg" alt="" width="44" height="44" />Eon Meridian</h1>
       <p class="roles-c">spiritual practice · <a href="#plant">herbal medicine</a> · writing · music</p>
       <div class="slot">
         <figure class="lens" aria-hidden="true"><img alt="" /></figure>
