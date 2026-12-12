@@ -1,7 +1,7 @@
 """The site's house rules, checked on every page the build writes.
 
 1. No em-dashes.
-2. No mention of AI, vendors or machine learning.
+2. No vendors or machine-learning terms. The plain word AI is allowed (Eon, 2026-12-12).
 3. No real name, and no vendor or library names. Those terms live in
    tools/.houserules-private (one per line, gitignored), because this file is
    published with the site.
@@ -17,7 +17,6 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 
 EM_DASH = chr(0x2014)
-AI_CASED = re.compile(r"\bAI\b")
 AI_TERMS = re.compile(
     r"\b(artificial intelligence|machine learning|language models?|LLMs?|neural net\w*)\b", re.I)
 
@@ -41,8 +40,8 @@ def check(name, text, terms=None):
     for n, line in enumerate(text.split("\n"), 1):
         if EM_DASH in line:
             out.append(f"{name}:{n}: em-dash")
-        if AI_CASED.search(line) or AI_TERMS.search(line):
-            out.append(f"{name}:{n}: AI or vendor term: {line.strip()[:80]}")
+        if AI_TERMS.search(line):
+            out.append(f"{name}:{n}: vendor or machine-learning term: {line.strip()[:80]}")
         for t in terms:
             if t.lower() in line.lower():
                 out.append(f"{name}:{n}: private term")

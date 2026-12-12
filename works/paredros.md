@@ -4,7 +4,7 @@ title = "Paredros"
 sub = "Working with Machine Assistants"
 year = "2026–"
 medium = "curriculum"
-blurb = "A curriculum on working with assistants and agents, named for the paredros in Julio Cortázar's 62: A Model Kit."
+blurb = "A curriculum on sovereign technology and AI, named for the paredros in Julio Cortázar's 62: A Model Kit."
 # source: researcher/research/projects/paredros/index.md:14-15 (name, subject; Cortázar: Eon 2026-12-02); index.md:3 (2026)
 
 [[images]]
@@ -26,7 +26,7 @@ label = "Licence"
 value = "Course materials CC BY-SA 4.0"
 # source: code/desk/briefs/paredros-prompt.md:374
 +++
-A curriculum on working with assistants and agents. It is named for the paredros in Julio Cortázar's *62: A Model Kit*.
+A curriculum on sovereign technology and AI. It is named for the paredros in Julio Cortázar's *62: A Model Kit*.
 <!-- source: researcher/research/projects/paredros/index.md:14-15 -->
 
 ## Audiences
