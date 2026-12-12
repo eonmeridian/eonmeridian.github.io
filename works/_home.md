@@ -14,7 +14,7 @@ never published.
 
 [The Psychotechnology of Human Design](classes/human-design/), [Module I](classes/human-design/foundation/): a four-week class on reading your own chart, at Libelulala, Woodstock, from Saturday, January 23. [Enroll](mailto:eon@eonmeridian.com?subject=Human%20Design)
 
-Not local: 60-minute tutorials, $250, through December 25.
+Not in Woodstock? 60-minute tutorials through December 25, $250. [Enroll by email](mailto:eon@eonmeridian.com?subject=Human%20Design%20tutorial).
 
 ## About
 
