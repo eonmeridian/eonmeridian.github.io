@@ -10,11 +10,12 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "img"
 
-INK = "#1c1a16"
-MUTED = "#57534a"
-LINE = "#8a8476"
-BLUE = "#002FA7"   # International Klein Blue, the site accent
-PAPER = "#e4ded1"  # the plate background (--soft)
+# the site's Martens palette (assets/site.css :root): black ink on the yellow plate, IKB fills
+INK = "#0a0a0a"
+MUTED = "#0a0a0a"
+LINE = "#0a0a0a"
+BLUE = "#002FA7"   # International Klein Blue, --ikb
+PAPER = "#FFD600"  # --yellow, the plate a drawing sits on
 MONO = "Courier New, monospace"
 
 # --- BodyGraph ---------------------------------------------------------------
