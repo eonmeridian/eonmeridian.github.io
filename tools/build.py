@@ -168,7 +168,9 @@ def sources():
             out = [o for o in out if o[0] != slug] + [(slug, None, repo / "work.md")]
         elif (card_dir / "work.md").exists():
             out = [o for o in out if o[0] != slug] + [(slug, None, card_dir / "work.md")]
-    titles = {d["slug"]: d["title"] for d in P}
+    for f in sorted((ROOT / "works").glob("*/*.md")):
+        out.append((f"{f.parent.name}-{f.stem}", None, f))
+    titles = {d["slug"]: d["title"] for d in P + SUBPAGES}
     return [(s, t or titles.get(s, s), p) for s, t, p in out]
 
 
@@ -248,6 +250,28 @@ P.sort(key=lambda d: (ORDER.index(d["slug"]) if d["slug"] in ORDER else len(ORDE
 for _i, _d in enumerate(P, 1):
     _d["num"] = f"{_i:02d}"
 BY_SLUG = {d["slug"]: d for d in P}
+
+
+def load_subpages():
+    """Pages under a work: works/<slug>/<name>.md is served at <work dir>/<name>/.
+
+    A class keeps its modules here (works/human-design/foundation.md is
+    classes/human-design/foundation/). Subpages are not on the wheel and carry their parent's number.
+    """
+    out = []
+    for parent in P:
+        folder = ROOT / "works" / parent["slug"]
+        if not folder.is_dir():
+            continue
+        for f in sorted(folder.glob("*.md")):
+            sp = _work(f, f'{parent["slug"]}-{f.stem}')
+            sp["section"], sp["dir"] = parent["section"], f'{parent["dir"]}/{f.stem}'
+            sp["parent"], sp["num"] = parent["slug"], parent["num"]
+            out.append(sp)
+    return out
+
+
+SUBPAGES = load_subpages()
 
 # Works whose page is an app published into projects/<slug>/ by the work's own repo.
 # Listed on the index; build_project never writes these, so the app is left alone.
@@ -573,7 +597,8 @@ def build_index():
         body, home="index.html", css="assets/site.css"))
 
 
-def build_project(i, pr):
+def build_project(pr, prev_p, next_p):
+    up = "../" * (pr["dir"].count("/") + 1)  # from this page back to the site root
     # an optional image joins the plate list only when the file is actually on disk
     for src, cap, dark in pr.get("optional_imgs", []):
         if (ROOT / src).exists():
@@ -581,7 +606,7 @@ def build_project(i, pr):
     # photographs and screenshots first, diagrams after
     pr["imgs"].sort(key=lambda im: im[0].endswith(".svg"))
     figs = "\n".join(f"""    <figure>
-      <div class="plate{' dark' if dark else ''}"><img src="../../{src}" alt="{html.escape(cap, quote=True)}" loading="lazy" /></div>
+      <div class="plate{' dark' if dark else ''}"><img src="{up}{src}" alt="{html.escape(cap, quote=True)}" loading="lazy" /></div>
       <figcaption class="smallcaps">{cap}</figcaption>
     </figure>""" for src, cap, dark in pr["imgs"])
 
@@ -598,11 +623,10 @@ def build_project(i, pr):
          if href else f'    <span class="off">{lbl}</span>')
         for lbl, href in pr["links"])
 
-    prev_p, next_p = P[i - 1] if i else None, P[i + 1] if i + 1 < len(P) else None
-    prev_html = (f'<a href="../../{prev_p["dir"]}/">← {prev_p["title"]}</a>' if prev_p
-                 else '<a href="../../index.html#work">← index</a>')
-    next_html = (f'<a href="../../{next_p["dir"]}/">{next_p["title"]} →</a>' if next_p
-                 else '<a href="../../index.html#work">index →</a>')
+    prev_html = (f'<a href="{up}{prev_p["dir"]}/">← {prev_p["title"]}</a>' if prev_p
+                 else f'<a href="{up}index.html#work">← index</a>')
+    next_html = (f'<a href="{up}{next_p["dir"]}/">{next_p["title"]} →</a>' if next_p
+                 else f'<a href="{up}index.html#work">index →</a>')
 
     body = f"""<main>
 
@@ -631,7 +655,7 @@ def build_project(i, pr):
 
 <div class="links">
 {links}
-  <a href="../../index.html#work">All work</a>
+  <a href="{up}index.html#work">All work</a>
 </div>
 
 <nav class="prevnext">
@@ -644,24 +668,72 @@ def build_project(i, pr):
     d = ROOT / pr["dir"]
     d.mkdir(parents=True, exist_ok=True)
     d.joinpath("index.html").write_text(page(f"{pr['title']}: Eon Meridian", pr["blurb"], body,
-        home="../../index.html", css="../../assets/site.css",
-        icon="../../assets/favicon.svg"))
+        home=f"{up}index.html", css=f"{up}assets/site.css",
+        icon=f"{up}assets/favicon.svg"))
+
+
+# The classes Eon teaches, in order, for classes/index.html. A class's page can live in
+# projects/ (herbal-theurgy, paredros keep their old addresses); this page links to it there.
+CLASSES = ["human-design", "herbal-theurgy", "paredros"]
+
+
+def build_classes():
+    """classes/index.html: every class, with its modules under it."""
+    up = "../"
+    rows = []
+    for slug in CLASSES:
+        pr = BY_SLUG[slug]
+        subs = [sp for sp in SUBPAGES if sp["parent"] == slug]
+        sub_html = "".join(f'<br><a href="{up}{sp["dir"]}/">{html.escape(sp["title"])}</a>'
+                           for sp in subs)
+        rows.append(f"""  <div class="class">
+    <h2><a href="{up}{pr["dir"]}/">{html.escape(pr["title"])}</a></h2>
+    <p class="smallcaps">{" · ".join(x for x in (pr.get("year"), pr.get("medium")) if x)}</p>
+    <p>{pr["blurb"]}{sub_html}</p>
+  </div>""")
+    body = f"""<main>
+
+<section class="proj-head">
+  <div>
+    <h1>Classes</h1>
+  </div>
+</section>
+
+<div class="prose classes">
+{chr(10).join(rows)}
+</div>
+
+</main>"""
+    d = ROOT / "classes"
+    d.mkdir(exist_ok=True)
+    d.joinpath("index.html").write_text(page("Classes: Eon Meridian",
+        "Classes taught by Eon Meridian: " + ", ".join(BY_SLUG[s]["title"] for s in CLASSES) + ".",
+        body, home=f"{up}index.html", css=f"{up}assets/site.css", icon=f"{up}assets/favicon.svg"))
 
 
 if __name__ == "__main__":
     build_index()
+    build_classes()
     for i, pr in enumerate(P):
-        build_project(i, pr)
+        build_project(pr, P[i - 1] if i else None, P[i + 1] if i + 1 < len(P) else None)
+    # a subpage steps back to its parent and on to its next sibling
+    for sp in SUBPAGES:
+        sibs = [x for x in SUBPAGES if x["parent"] == sp["parent"]]
+        j = sibs.index(sp)
+        build_project(sp, sibs[j - 1] if j else BY_SLUG[sp["parent"]],
+                      sibs[j + 1] if j + 1 < len(sibs) else None)
     # A work that left the site (its card is no longer site: page) leaves no page behind.
     # Only folders holding nothing but a generated index.html are removed; app folders never.
-    keep = {pr["dir"] for pr in P} | {f"projects/{a}" for a in houserules.APP_DIRS}
-    for d in sorted(p for s in houserules.SECTIONS for p in (ROOT / s).glob("*")):
-        if d.is_dir() and f"{d.parent.name}/{d.name}" not in keep and [f.name for f in d.iterdir()] == ["index.html"]:
+    keep = {pr["dir"] for pr in P + SUBPAGES} | {f"projects/{a}" for a in houserules.APP_DIRS}
+    for d in sorted((p for s in houserules.SECTIONS for pat in ("*/*", "*")
+                     for p in (ROOT / s).glob(pat)), key=lambda p: -len(p.parts)):
+        rel = d.relative_to(ROOT).as_posix()
+        if d.is_dir() and rel not in keep and [f.name for f in d.iterdir()] == ["index.html"]:
             d.joinpath("index.html").unlink()
             d.rmdir()
-            print(f"removed {d.parent.name}/{d.name}/ (no longer on the site)")
+            print(f"removed {rel}/ (no longer on the site)")
     write_sources()
-    print(f"index.html + {len(P)} project pages")
+    print(f"index.html + {len(P)} project pages + {len(SUBPAGES)} subpages")
     problems = houserules.check_site()
     if problems:
         print("house rules broken:\n" + "\n".join(problems), file=sys.stderr)

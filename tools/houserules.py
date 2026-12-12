@@ -49,9 +49,9 @@ def check(name, text, terms=None):
 
 
 def check_site():
-    pages = [ROOT / "index.html"] + sorted(
-        p for sec in SECTIONS for p in (ROOT / sec).glob("*/index.html")
-        if p.parent.name not in APP_DIRS)
+    pages = [ROOT / "index.html"] + [p for p in (ROOT / "classes" / "index.html",) if p.exists()] + sorted(
+        p for sec in SECTIONS for pat in ("*/index.html", "*/*/index.html")
+        for p in (ROOT / sec).glob(pat) if p.relative_to(ROOT / sec).parts[0] not in APP_DIRS)
     problems = []
     for p in pages:
         problems += check(str(p.relative_to(ROOT)), p.read_text())

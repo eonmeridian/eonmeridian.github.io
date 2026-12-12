@@ -274,3 +274,7 @@ th{font-size:12px;letter-spacing:.06em;color:var(--muted);font-weight:400}
   .proj-body{gap:32px}
   .proj-head h1{font-size:34px}
 }
+
+/* classes/index.html: one block per class */
+.classes .class { margin-bottom: 2.4em; }
+.classes .class h2 { margin-bottom: .2em; }

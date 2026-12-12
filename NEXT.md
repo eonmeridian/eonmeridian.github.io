@@ -6,7 +6,7 @@ Pushed to origin/main 2026-12-12 (a273cd3): Human Design class + notice, monogra
 Phone check: the Rave New Year notice sits after the four work lists, just above About (about 1675 px down a 2852 px page), not near the top.
 
 Left:
-1. After Dec 25: drop the tutorials line in works/_home.md. After Jan 22: drop "Refundable up to Jan 22" in works/human-design.md. After Jan 23: notice says the class has begun, or gives Module II dates.
+1. After Dec 25: drop the tutorials line in works/_home.md. After Jan 22: drop "Refundable up to Jan 22" in works/human-design/foundation.md. After Jan 23: notice says the class has begun, or gives Module II dates.
 2. Wheel centre still says "2026-2054" under Order of the Meridian; Eon removed the vow phrase from About only.
 
 Waiting on Eon:
@@ -26,7 +26,7 @@ Done this session (main, 6 commits ahead of origin, NOT pushed):
 
 Left:
 1. On "push the site": ask Eon to predict the phone view of the notice (AskUserQuestion), then `git push`, then say which outcome happened.
-2. After Dec 25: in works/_home.md drop the tutorials line. After Jan 22: drop "Refundable up to Jan 22" in works/human-design.md. After Jan 23: notice says the class has begun, or gives Module II dates.
+2. After Dec 25: in works/_home.md drop the tutorials line. After Jan 22: drop "Refundable up to Jan 22" in works/human-design/foundation.md. After Jan 23: notice says the class has begun, or gives Module II dates.
 3. Look and feel (monogram, IKB #002FA7, "herbal medicine" link to #plant): separate session from desk/briefs/eonmeridian-look-prompt.md; needs the monogram image file from Eon.
 4. A preview (tools/edit.py on :8000) may still be running from this session; stop it with Ctrl-C or `pkill -f tools/edit.py`.
 

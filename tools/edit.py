@@ -29,7 +29,7 @@ def watched():
     import build  # imported once; sources() and _cards() read the disk on every call
     files = {p for _, _, p in build.sources()}
     files |= set(build.CARDS.glob("*/index.md"))  # a card's site: field adds or drops a page
-    files |= set((ROOT / "works").glob("*.md"))
+    files |= set((ROOT / "works").glob("*.md")) | set((ROOT / "works").glob("*/*.md"))
     files |= set(HERE.glob("*.py")) | {HERE / "wheel.js", ROOT / "assets" / "site.css"}
     return files
 
