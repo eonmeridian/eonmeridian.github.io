@@ -73,4 +73,4 @@ The open centers are where you take in other people's energy and can mistake it 
 
 ## After Module I
 
-Four weeks is enough for one chart, read well. Module II (Other: Reading Others) and Module III (Cosmos: Going Deep) come later; see [the whole course](../).
+Later modules and tutorials go further: reading charts for other people, group dynamics through the Penta and the WA, and the cosmology and metaphysics of Human Design. See [the whole course](../).
