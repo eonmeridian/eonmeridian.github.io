@@ -6,12 +6,12 @@ medium = "class"
 venue = "Libelulala, Woodstock, New York"
 blurb = "A four-week class in Woodstock on reading your own Human Design chart: Saturdays from January 23, 2027, at Libelulala."
 # source: Eon, 2026-12-09 (course copy, dates, venue, tuition, workbook, Module I only).
-# The session-by-session plan below is drafted from the module description; kept as is (Eon 2026-12-09).
+# Lead and Week 1 title: Eon 2026-12-12. The rest of the session plan is drafted from the module description; kept as is (Eon 2026-12-09).
 # Payment: reserve by email, pay by Venmo or Zelle; handles go out by email, never on the page (Eon 2026-12-09).
 
 [[images]]
-src = "assets/img/plate-human-design.svg"
-caption = "Self."
+src = "assets/img/hd-self.svg"
+caption = "Self: the BodyGraph"
 
 [[side]]
 label = "When"
@@ -41,15 +41,21 @@ url = "mailto:eon@eonmeridian.com?subject=Human%20Design"
 label = "The whole course"
 url = "../"
 +++
-A small class in Woodstock on reading your own Human Design chart. We meet four Saturday afternoons at Libelulala, starting January 23, and by the last one you will have drawn your chart by hand and know how to read it.
+A small class in Woodstock on reading your own Human Design chart. We meet four Saturday afternoons at Libelulala, starting January 23.
 
-## How the class runs
+*An introduction to the BodyGraph and the practice of self-observation.*
+
+Learn to read your own Human Design chart, understand the nine centers, and explore your Type, Strategy and Authority.
+
+*No previous experience necessary.*
+
+## Each class
 
 We sit around one table. Each session starts with drawing: you build your chart by hand, a piece at a time, so the shapes become yours. Then we talk through what you drew, read a few charts together, and I give you one small thing to watch for during the week. The next session opens with what you noticed.
 
 Everyone gets a workbook. It has the blank charts we draw on, notes for each session, the weekly experiments and a reading list, so you can keep going after the class ends.
 
-## Week 1: Your chart
+## Week 1: Intro to Human Design and the BodyGraph
 
 We draw the BodyGraph from your birth data: the nine centers, the channels between them, and the two sets of numbers it comes from, one for the moment you were born and one from about three months before. You will see which of your centers are defined (colored in) and which are open.
 
@@ -67,4 +73,4 @@ The open centers are where you take in other people's energy and can mistake it 
 
 ## After Module I
 
-Four weeks is enough for one chart, read well. Module II (Other) and Module III (Cosmos) come later; see [the whole course](../).
+Four weeks is enough for one chart, read well. Module II (Other: Reading Others) and Module III (Cosmos: Going Deep) come later; see [the whole course](../).

@@ -53,5 +53,22 @@ class Subpages(unittest.TestCase):
             self.assertTrue((ROOT / new / "index.html").exists(), new)
 
 
+class HumanDesignPlates(unittest.TestCase):
+    def test_wheel_holds_each_gate_once(self):
+        import hdplates
+        self.assertEqual(sorted(hdplates.WHEEL), list(range(1, 65)))
+        self.assertEqual(len(hdplates.CHANNELS), 36)
+
+    def test_defined_channels_exist(self):
+        import hdplates
+        pairs = {(a, b) for a, b, _, _ in hdplates.CHANNELS}
+        self.assertTrue(hdplates.DEFINED <= pairs)
+
+    def test_committed_plates_match_the_generator(self):
+        import hdplates
+        for name, text in hdplates.plates().items():
+            self.assertEqual((ROOT / "assets/img" / name).read_text(), text, name)
+
+
 if __name__ == "__main__":
     unittest.main()
