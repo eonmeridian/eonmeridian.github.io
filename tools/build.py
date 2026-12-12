@@ -672,8 +672,32 @@ def build_project(pr, prev_p, next_p):
         icon=f"{up}assets/favicon.svg"))
 
 
-# The classes Eon teaches, in order, for classes/index.html. A class's page can live in
-# projects/ (herbal-theurgy, paredros keep their old addresses); this page links to it there.
+# Pages that moved: the old address keeps a page that forwards to the new one.
+MOVED = {
+    "projects/herbal-theurgy": "classes/herbal-theurgy",
+    "projects/paredros": "classes/paredros",
+}
+
+
+def build_moved():
+    for old, new in MOVED.items():
+        d = ROOT / old
+        d.mkdir(parents=True, exist_ok=True)
+        to = "../../" + new + "/"
+        d.joinpath("index.html").write_text(f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Moved: Eon Meridian</title>
+<meta http-equiv="refresh" content="0; url={to}" />
+<link rel="canonical" href="https://eonmeridian.com/{new}/" />
+</head>
+<body><p>This page moved to <a href="{to}">{new}/</a>.</p></body>
+</html>
+""")
+
+
+# The classes Eon teaches, in order, for classes/index.html. Each sets section = "classes".
 CLASSES = ["human-design", "herbal-theurgy", "paredros"]
 
 
@@ -714,6 +738,7 @@ def build_classes():
 if __name__ == "__main__":
     build_index()
     build_classes()
+    build_moved()
     for i, pr in enumerate(P):
         build_project(pr, P[i - 1] if i else None, P[i + 1] if i + 1 < len(P) else None)
     # a subpage steps back to its parent and on to its next sibling
@@ -724,7 +749,7 @@ if __name__ == "__main__":
                       sibs[j + 1] if j + 1 < len(sibs) else None)
     # A work that left the site (its card is no longer site: page) leaves no page behind.
     # Only folders holding nothing but a generated index.html are removed; app folders never.
-    keep = {pr["dir"] for pr in P + SUBPAGES} | {f"projects/{a}" for a in houserules.APP_DIRS}
+    keep = {pr["dir"] for pr in P + SUBPAGES} | set(MOVED) | {f"projects/{a}" for a in houserules.APP_DIRS}
     for d in sorted((p for s in houserules.SECTIONS for pat in ("*/*", "*")
                      for p in (ROOT / s).glob(pat)), key=lambda p: -len(p.parts)):
         rel = d.relative_to(ROOT).as_posix()

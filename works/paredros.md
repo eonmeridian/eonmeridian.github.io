@@ -1,5 +1,6 @@
 +++
 slug = "paredros"
+section = "classes"  # moved from projects/, Eon 2026-12-12
 title = "Paredros"
 sub = "Working with Machine Assistants"
 year = "2026–"

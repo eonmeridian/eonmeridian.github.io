@@ -46,5 +46,12 @@ class Subpages(unittest.TestCase):
         self.assertIn('href="../classes/human-design/foundation/"', text)
 
 
+    def test_moved_pages_forward(self):
+        for old, new in build.MOVED.items():
+            text = (ROOT / old / "index.html").read_text()
+            self.assertIn(f'url=../../{new}/', text)
+            self.assertTrue((ROOT / new / "index.html").exists(), new)
+
+
 if __name__ == "__main__":
     unittest.main()

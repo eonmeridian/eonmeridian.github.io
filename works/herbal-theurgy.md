@@ -1,5 +1,6 @@
 +++
 slug = "herbal-theurgy"
+section = "classes"  # moved from projects/, Eon 2026-12-12
 title = "Herbal Theurgy"
 sub = "Herbalism as theurgic practice"
 year = "2025–"
