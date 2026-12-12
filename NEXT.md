@@ -9,6 +9,8 @@ Left:
 1. After Dec 25: drop the tutorials line in works/_home.md. After Jan 22: drop "Refundable up to Jan 22" in works/human-design/foundation.md. After Jan 23: notice says the class has begun, or gives Module II dates.
 2. Wheel centre still says "2026-2054" under Order of the Meridian; Eon removed the vow phrase from About only.
 
+Also pushed 2026-12-12: /classes lists Human Design, Herbal Theurgy, Paredros (all under classes/, old projects/ addresses forward via MOVED in tools/build.py); Human Design is a course page plus Module I at classes/human-design/foundation/ (source works/human-design/foundation.md; works/<slug>/<name>.md builds subpages); Paredros subtitle "Sovereign Technology and AI".
+
 Waiting on Eon:
 - Whether the notice should move higher on the phone.
 - Module II and III dates; class-size number if one should show.

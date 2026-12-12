@@ -2,7 +2,7 @@
 slug = "paredros"
 section = "classes"  # moved from projects/, Eon 2026-12-12
 title = "Paredros"
-sub = "Working with Machine Assistants"
+sub = "Sovereign Technology and AI"
 year = "2026–"
 medium = "curriculum"
 blurb = "A curriculum on sovereign technology and AI, named for the paredros in Julio Cortázar's 62: A Model Kit."
