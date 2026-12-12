@@ -1,5 +1,18 @@
 # NEXT: caerjar.github.io
 
+## 2026-12-12 - pushed (START HERE)
+
+Pushed to origin/main 2026-12-12 (a273cd3): Human Design class + notice, monogram and IKB look, About changes, "one vow held until 2054" removed, Paredros is "a curriculum on sovereign technology and AI" (house rules now allow the plain word AI).
+Phone check: the Rave New Year notice sits after the four work lists, just above About (about 1675 px down a 2852 px page), not near the top.
+
+Left:
+1. After Dec 25: drop the tutorials line in works/_home.md. After Jan 22: drop "Refundable up to Jan 22" in works/human-design.md. After Jan 23: notice says the class has begun, or gives Module II dates.
+2. Wheel centre still says "2026-2054" under Order of the Meridian; Eon removed the vow phrase from About only.
+
+Waiting on Eon:
+- Whether the notice should move higher on the phone.
+- Module II and III dates; class-size number if one should show.
+
 ## 2026-12-09 - next session: push the Human Design class when Eon says so (START HERE)
 
 Done this session (main, 6 commits ahead of origin, NOT pushed):
