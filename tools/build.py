@@ -461,7 +461,7 @@ def build_index():
         wdots.append(f'<circle class="{"lv" if way else "d"}" cx="{dx:.1f}" cy="{dy:.1f}" r="{4.6 if way else 3}"/>')
         wtexts.append(
             f'<text data-a="{a:.2f}" data-h="{x["dir"]}/" data-y="{esc(x["year"])}" '
-            f'data-th="{esc(THEME_OF[x["slug"]][1])}" data-o="{live_url}" data-ow="{way}"'
+            f'data-th="{esc(THEME_OF[x["slug"]][1])}" data-k="{THEME_OF[x["slug"]][0]}" data-o="{live_url}" data-ow="{way}"'
             f'{ext} x="{WR_T}" transform="rotate({a - 90:.2f})">'
             f'{html.escape(x["title"])}</text>')
     n_before = 0
@@ -484,7 +484,7 @@ def build_index():
                 parts.append(f'<text class="{side}"><textPath href="#{pid}" startOffset="50%" '
                              f'text-anchor="middle">{html.escape(text)}</textPath></text>')
         wthemes.append(
-            f'<g class="tg" data-a="{mid:.2f}" data-i="{n_before}">'
+            f'<g class="tg" data-k="{key}" data-a="{mid:.2f}" data-i="{n_before}">'
             f'<path class="hit" d="{band(a_first - wstep * .9, a_last + wstep * .5, 98, 156)}"/>'
             f'<path class="arc" d="{arc(a_first - wstep * .35, a_last + wstep * .35, WR_ARC, False, 0, 0)}"/>'
             f'{"".join(parts)}</g>')
@@ -504,7 +504,7 @@ def build_index():
       </div>
       <div class="read">
         <a class="rt" href="{w0["dir"]}/">{html.escape(w0["title"])}</a>
-        <p class="rm">{" · ".join(x for x in (w0["year"], THEME_OF[w0["slug"]][1]) if x)}</p>
+        <p class="rm" data-k="{THEME_OF[w0["slug"]][0]}">{THEME_OF[w0["slug"]][1]}</p>
         <a class="ro" href="{url0 or '#'}"{"" if way0 else " hidden"}>{way0} ↗</a>
       </div>
     </div>"""
@@ -522,10 +522,10 @@ def build_index():
             about = body_html
         else:
             notices.append(f'    <section>\n    <h2>{md.inline(head)}</h2>\n    {body_html}\n    </section>')
-    home_html = ""
+    notices_html = ""
     if notices:
-        home_html += ('  <div class="note notices" id="notices">\n' + "\n".join(notices) + "\n  </div>\n\n")
-    home_html += f"""  <section class="note about" id="about">
+        notices_html = ('  <div class="note notices" id="notices">\n' + "\n".join(notices) + "\n  </div>\n")
+    about_html = f"""  <section class="note about" id="about">
     <h2>About</h2>
     {about}
     <p class="venues">Shown at {", ".join(VENUE_STRIP)}.</p>
@@ -548,19 +548,18 @@ def build_index():
     </div>
     {chart}
     {wheel}
-    <nav class="contents" id="live" aria-label="All {len(P)} works by theme">
-{chr(10).join(sections)}
-    </nav>
   </div>
-
+{notices_html}
+  <nav class="contents" id="live" aria-label="All {len(P)} works by theme">
+{chr(10).join(sections)}
+  </nav>
   <section class="note events" aria-label="Writing and events">
     <h2>Writing &amp; events</h2>
     <ul>
 {chr(10).join(write_rows)}
     </ul>
   </section>
-
-{home_html}
+{about_html}
 </main>
 <script>
 // The wide dial previews a work in its centre while a mouse rests on the title or the keyboard
@@ -611,12 +610,14 @@ def build_project(pr, prev_p, next_p):
     </figure>""" for src, cap, dark in pr["imgs"])
 
     # a work with no year shows none (no status words stand in for a date)
-    meta = ([f"<b>{pr['year']}</b>"] if pr.get("year") else []) + [pr["medium"]]
+    tkey, tlabel = THEME_OF[pr.get("parent", pr["slug"])]
+    meta = ([f"<b>{pr['year']}</b>"] if pr.get("year") else []) + [
+        f'<a href="{up}index.html#{tkey}">{tlabel}</a>']
     if pr.get("venue"):
         meta.append(pr["venue"])
     meta_html = "<br>".join(meta)
 
-    sides = "\n".join(f'    <div class="side"><span class="smallcaps">{h}</span><br>{v}</div>'
+    sides = "\n".join(f'    <div class="side"><h3>{h}</h3>{v}</div>'
         for h, v in pr["side"])
 
     links = "\n".join((f'    <a href="{href}"{" target=_blank rel=noopener" if href.startswith("http") else ""}>{lbl} ↗</a>'
@@ -630,11 +631,10 @@ def build_project(pr, prev_p, next_p):
 
     body = f"""<main>
 
-<section class="proj-head">
+<section class="proj-head" data-k="{tkey}">
   <div>
-    <div class="smallcaps">{pr['num']} / {"class" if pr["section"] == "classes" else "project"}</div>
     <h1>{pr['title']}</h1>
-    <div class="smallcaps" style="margin-top:9px">{pr['sub']}</div>
+    <p class="psub">{pr['sub']}</p>
   </div>
   <div class="proj-meta">{meta_html}</div>
 </section>
@@ -710,9 +710,8 @@ def build_classes():
         subs = [sp for sp in SUBPAGES if sp["parent"] == slug]
         sub_html = "".join(f'<br><a href="{up}{sp["dir"]}/">{html.escape(sp["title"])}</a>'
                            for sp in subs)
-        rows.append(f"""  <div class="class">
+        rows.append(f"""  <div class="class" data-k="{THEME_OF[slug][0]}">
     <h2><a href="{up}{pr["dir"]}/">{html.escape(pr["title"])}</a></h2>
-    <p class="smallcaps">{" · ".join(x for x in (pr.get("year"), pr.get("medium")) if x)}</p>
     <p>{pr["blurb"]}{sub_html}</p>
   </div>""")
     body = f"""<main>
