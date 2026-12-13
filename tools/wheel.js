@@ -21,7 +21,7 @@
     t.classList.add("on");
     rt.textContent = title; rt.href = d.h;
     rt.className = "rt" + (title.length > 22 ? " long" : title.length > 13 ? " mid" : "");
-    rm.textContent = [d.y, d.th].filter(Boolean).join(" · ");
+    rm.textContent = d.th; rm.setAttribute("data-k", d.k);
     ro.hidden = !d.o;
     if (d.o) {
       ro.href = d.o; ro.textContent = d.ow + " ↗";
@@ -41,6 +41,7 @@
         items[i].setAttribute("text-anchor", f ? "end" : "start");
       }
       var d = Math.min(ab, 360 - ab);
+      if ((d > 48) !== items[i].classList.contains("far")) items[i].classList.toggle("far", d > 48);
       if (d < bd) { bd = d; best = i; }
     }
     for (var j = 0; j < themes.length; j++) {
