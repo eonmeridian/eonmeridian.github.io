@@ -41,7 +41,7 @@ url = "mailto:eon@eonmeridian.com?subject=Human%20Design"
 label = "The whole course"
 url = "../"
 +++
-A small class in Woodstock on reading your own Human Design chart. We meet four Saturday afternoons at Libelulala, starting January 23.
+Reading your Human Design BodyGraph. We meet four Saturday afternoons at Libelulala, in Woodstock, starting January 23.
 
 *An introduction to the BodyGraph and the practice of self-observation.*
 
