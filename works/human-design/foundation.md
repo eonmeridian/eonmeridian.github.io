@@ -1,6 +1,6 @@
 +++
 title = "Module I: Self"
-sub = "The Psychotechnology of Human Design, a class in Woodstock"
+sub = "The Psychotechnology of Human Design"
 year = "2027"
 medium = "class"
 venue = "Libelulala, Woodstock, New York"
