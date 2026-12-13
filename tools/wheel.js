@@ -41,7 +41,7 @@
         items[i].setAttribute("text-anchor", f ? "end" : "start");
       }
       var d = Math.min(ab, 360 - ab);
-      if ((d > 62) !== items[i].classList.contains("far")) items[i].classList.toggle("far", d > 62);
+      if ((d > 48) !== items[i].classList.contains("far")) items[i].classList.toggle("far", d > 48);
       if (d < bd) { bd = d; best = i; }
     }
     for (var j = 0; j < themes.length; j++) {

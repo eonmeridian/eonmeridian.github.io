@@ -27,7 +27,9 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 /* a link in running text is a field of yellow behind the words (white where the ground is yellow) */
 .prose a,.lead a,.about p a,.side a,.notices a,.proj-meta a,.classes .class p a,.footer a,.note li a,.psub a{
   background:var(--yellow);color:var(--ink);padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.side a,.notices a,.proj-meta a{background:#fff}
+.side a,.notices a{background:#fff}
+/* the theme in a work's meta block is a chip of the theme's own ink, as in the middle of the wheel */
+.proj-meta a{background:var(--th);color:var(--on);padding:2px 8px;display:inline-block;margin:2px 0}
 .prose a:hover,.lead a:hover,.about p a:hover,.side a:hover,.notices a:hover,.proj-meta a:hover,
 .classes .class p a:hover,.footer a:hover,.note li a:hover{background:var(--ink);color:#fff}
 img,svg{max-width:100%}
@@ -88,7 +90,7 @@ img,svg{max-width:100%}
 .spin .wt text:hover{fill:var(--yellow)}
 .spin .wt text{transition:opacity .25s}
 .spin .tg .hit{fill:transparent}
-.spin .tg .arc{fill:none;stroke:var(--th);stroke-width:7}
+.spin .tg .arc{fill:none;stroke:var(--th);stroke-width:12}
 .spin .tg text{font:700 13.5px var(--sans);fill:var(--ink)}
 .spin .tg .dn,.spin .tg.lo .up{display:none}
 .spin .tg.lo .dn{display:inline}
@@ -111,6 +113,11 @@ img,svg{max-width:100%}
 .read a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 /* where the field is narrower than the ring, titles far round the ring step out instead of being cut */
 @media (max-width:999px){ .spin .wt text.far{opacity:0;pointer-events:none} }
+/* phone: the ring may reach above the wheel's box (its top titles), with room left for them */
+@media (max-width:699px){
+  .dial{overflow:clip}
+  .js .wheel{overflow:visible;margin-top:22vw}
+}
 @media (min-width:700px){
   .js .wheel{width:560px;margin:8px auto 0;overflow:visible}
   .dial{overflow:clip}
@@ -148,6 +155,7 @@ img,svg{max-width:100%}
 .note.notices::after{content:"";position:absolute;width:84px;height:84px;border-radius:50%;background:var(--red);
   right:-28px;bottom:-42px;pointer-events:none;z-index:2}
 .note.notices + .contents{padding-top:56px}
+@media (max-width:699px){ .note.notices::after{right:20px} }
 .note.notices section+section{margin-top:20px}
 .note.notices p{margin:8px 0 0;font:400 22px/1.35 var(--sans);max-width:38rem}
 .note.notices p+p{font-size:18px}
@@ -282,7 +290,7 @@ th{font-size:17px;font-weight:700;background:var(--ikb);color:#fff}
   margin-top:-80px;margin-right:48px;position:relative;z-index:2}
 @media (min-width:1000px){
   .classes{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);align-items:start;padding-bottom:120px}
-  .classes .class{min-height:420px;grid-row:1}
+  .classes .class{grid-row:1}
   .classes .class h2{font-size:38px;hyphens:auto}
   .classes .class:nth-child(1){grid-column:1}
   .classes .class:nth-child(2){grid-column:2;margin:80px 0 0 -32px}
