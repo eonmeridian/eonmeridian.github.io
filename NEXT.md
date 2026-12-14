@@ -12,7 +12,8 @@ Left:
 Also pushed 2026-12-12: /classes lists Human Design, Herbal Theurgy, Paredros (all under classes/, old projects/ addresses forward via MOVED in tools/build.py); Human Design is a course page plus Module I at classes/human-design/foundation/ (source works/human-design/foundation.md; works/<slug>/<name>.md builds subpages); Paredros subtitle "Sovereign Technology and AI".
 
 Look, 2026-12-12: Eon chose variant 2 (Karel Martens: white, Helvetica Neue, IKB / yellow #FFD600 / red #FF4F2B fields, multiply circles) from three Klein/Swiss variants (/variants; comparison https://claude.ai/artifact/VKYxDFGgZB8WGQPuwrRAd9). Merged and pushed. tools/hdplates.py redrawn in that palette; hd-*.svg are exempt from the plate blackening filter.
-Critic's open points on it: small labels remain ("30 / class", "2027 class", Shown at line), wheel labels hard-clipped at the field edges, overlapping circles go muddy near-black, plate SVGs keep 1px lines.
+Look pass pushed 2026-12-13 (look/martens-a): theme inks (spirit IKB, music red, plant green #007A3D, writing black) on wheel arcs, middle chip, list headings and each work's circle; links are yellow ink fields (white on yellow); circles solid, no multiply; wheel field = first screen (title top-left on desktop), notice right after the wheel on phone; classes as overlapping fields; no "30 / class" or medium labels; no dates in the wheel's middle.
+Reviewer's open points after that pass: tapping a theme doesn't highlight its list; the lower sections are plain columns, not set by the wheel's disc; plate SVGs keep hairlines and a monospace caption; "Six Rites for the Living Remainder" touches the top edge on desktop.
 Branches variants/2026-12-12-1 and -3 and their worktrees under .claude/worktrees/ are left for Eon to delete.
 
 Waiting on Eon:
