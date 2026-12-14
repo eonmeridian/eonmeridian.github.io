@@ -1,6 +1,28 @@
 # NEXT: caerjar.github.io
 
-## 2026-12-12 - pushed (START HERE)
+## 2026-12-14 - next session: take the Martens look from B to A (START HERE)
+
+Done 2026-12-12/14, all pushed to origin/main (last f14bb31); nothing local, no branches or worktrees left:
+- /classes page lists Human Design, Herbal Theurgy, Paredros (3cf7474, 1907016); old projects/ addresses forward (MOVED in tools/build.py).
+- Human Design = course page + Module I at classes/human-design/foundation/ (source works/human-design/foundation.md; works/<slug>/<name>.md builds subpages; tests in tools/test_build.py).
+- Paredros: "a curriculum on sovereign technology and AI", subtitle "Sovereign Technology and AI"; house rules allow the plain word AI (a273cd3, 64f6e16).
+- Notice line: "Not in Woodstock? 60-minute tutorials through December 25. Email to enroll." (aa5161d).
+- Look: /variants picked Karel Martens (9652036), then an A pass (e55c3ad, 420ccf3, merge 4568535): theme inks spirit IKB / music red / plant green #007A3D / writing black ([data-k] and --th in assets/site.css); links are yellow ink fields; solid circles, no multiply; wheel field is the first screen; notice right after the wheel on phone; classes as overlapping fields; no "30 / class" or medium labels; no dates in the wheel's middle. tools/hdplates.py draws in the Martens palette.
+- Reviewer (concept-critic) on the first round of the A pass: design B-, originality B+, craft C+, working order C+; its craft points were fixed after, not re-graded.
+
+Left (preview: `python3 -m http.server 8017` in the repo, never :8000; screenshot 390x844 and 1440x900 with Playwright; gate: `python3 tools/build.py && python3 tools/test_build.py && python3 tools/test_edit.py && python3 tools/houserules.py`):
+1. Tapping a theme on the wheel (tools/wheel.js, the .tg click) also marks its list block below (#spirit/#music/#plant/#writing in index.html): e.g. a field of its ink behind that heading. Check it with a Playwright click on the visible label.
+2. Lower sections take their layout from the wheel's disc, not three plain columns (assets/site.css, `@media (min-width:1280px)` .sheet grid).
+3. Older work-page drawings (assets/img/plate-*.svg, generated) still have hairlines and a Courier caption; redraw as flat ink shapes or drop the caption.
+4. Desktop: "Six Rites for the Living Remainder" touches the top edge (--W and .wheel margins in the 1280px block).
+5. Re-run concept-critic on fresh screenshots; then ask Eon to merge and push (work on a branch).
+6. After Dec 25: drop the "Not in Woodstock?" line in works/_home.md. After Jan 22: drop "Refundable up to Jan 22" in works/human-design/foundation.md. After Jan 23: notice says the class has begun.
+
+Waiting on Eon:
+- Module II and III dates; class-size number if one should show.
+- Predict prompts: Eon declined one on 2026-12-13; keep them rare and skippable.
+
+## 2026-12-12 - pushed
 
 Pushed to origin/main 2026-12-12 (a273cd3): Human Design class + notice, monogram and IKB look, About changes, "one vow held until 2054" removed, Paredros is "a curriculum on sovereign technology and AI" (house rules now allow the plain word AI).
 Phone check: the Rave New Year notice sits after the four work lists, just above About (about 1675 px down a 2852 px page), not near the top.
