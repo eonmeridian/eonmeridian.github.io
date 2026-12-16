@@ -31,7 +31,7 @@ value = "Your birth date, exact birth time and place of birth"
 
 [[side]]
 label = "Enroll"
-value = "Write to <a href=\"mailto:eon@eonmeridian.com?subject=Human%20Design\">eon@eonmeridian.com</a> to reserve a place, then pay by Venmo or Zelle to hold it"
+value = "Write to <a href=\"mailto:eon@eonmeridian.com?subject=Human%20Design\">eon@eonmeridian.com</a> to reserve a place"
 
 [[links]]
 label = "Enroll"
