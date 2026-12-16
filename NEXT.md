@@ -19,7 +19,6 @@ Left (preview: `python3 -m http.server 8017` in the repo, never :8000; screensho
 6. After Dec 25: drop the "Not in Woodstock?" line in works/_home.md. After Jan 22: drop "Refundable up to Jan 22" in works/human-design/foundation.md. After Jan 23: notice says the class has begun.
 
 Waiting on Eon:
-- Push e9fff98 + 892482d + e05bda9 (Human Design copy: no tuition line on course page, reading not constructing, new Module I "Each class" and week texts). Eon said hold, 2026-12-15.
 - Module II and III dates; class-size number if one should show.
 - Predict prompts: Eon declined one on 2026-12-13; keep them rare and skippable.
 
