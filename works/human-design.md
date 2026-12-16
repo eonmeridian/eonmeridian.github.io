@@ -17,7 +17,7 @@ caption = "Self: the BodyGraph"
 
 [[images]]
 src = "assets/img/hd-other.svg"
-caption = "Other: the Mandala"
+caption = "Other: the Penta"
 
 [[images]]
 src = "assets/img/hd-cosmos.svg"

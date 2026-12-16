@@ -1,4 +1,4 @@
-"""Human Design plates: the BodyGraph (Self), the Mandala (Other), both together (Cosmos).
+"""Human Design plates: the BodyGraph (Self), the Penta (Other), the BodyGraph in the Mandala (Cosmos).
 
 Deterministic: fixed geometry, no randomness. Writes
   assets/img/hd-self.svg, hd-other.svg, hd-cosmos.svg
@@ -161,6 +161,60 @@ def mandala(cx, cy, r, lit=()):
     return out
 
 
+# --- Penta -------------------------------------------------------------------
+# The Penta (a group of three to five) is the throat, the G and the sacral and the six
+# channels between them. Gates read left to right, as on the BodyGraph.
+PENTA_UPPER = [(31, 7), (8, 1), (33, 13)]   # throat -> G
+PENTA_LOWER = [(15, 5), (2, 14), (46, 29)]  # G -> sacral
+PENTA_LIT = {(8, 1), (15, 5), (46, 29)}     # a sample group, not anyone's
+
+
+def penta(cx=400, gap=96):
+    """Throat, G and sacral drawn wide, so three channels run side by side between each pair.
+    Gate numbers sit inside each centre where its channel ends."""
+    hw, hh = 150, 46            # throat and sacral: half width, half height
+    gw, gh = 190, 110           # the G diamond: half width, half height
+    y_t, y_g, y_s = 30 + hh, 300, 570 - hh
+    lit_t = any(c in PENTA_LIT for c in PENTA_UPPER)
+    lit_s = any(c in PENTA_LIT for c in PENTA_LOWER)
+    fills = {"throat": lit_t, "g": lit_t or lit_s, "sacral": lit_s}
+
+    def g_edge(dx, sign):       # y where x = cx + dx meets the diamond's top (-1) or bottom (+1) edge
+        return y_g + sign * gh * (1 - abs(dx) / gw)
+
+    out = []
+    for row, (y0, sign) in ((PENTA_UPPER, (y_t + hh, -1)), (PENTA_LOWER, (y_s - hh, 1))):
+        for i, ch in enumerate(row):
+            dx = (i - 1) * gap
+            out.append(f'<line x1="{cx + dx}" y1="{y0:.1f}" x2="{cx + dx}" y2="{g_edge(dx, sign):.1f}" '
+                       f'stroke="{BLUE if ch in PENTA_LIT else INK}" stroke-width="12"/>')
+
+    def fill(name):
+        return (BLUE, BLUE) if fills[name] else (PAPER, INK)
+    for name, y in (("throat", y_t), ("sacral", y_s)):
+        f, st = fill(name)
+        out.append(f'<rect x="{cx - hw}" y="{y - hh}" width="{2 * hw}" height="{2 * hh}" '
+                   f'fill="{f}" stroke="{st}" stroke-width="3"/>')
+    f, st = fill("g")
+    out.append(f'<polygon points="{cx},{y_g - gh} {cx + gw},{y_g} {cx},{y_g + gh} {cx - gw},{y_g}" '
+               f'fill="{f}" stroke="{st}" stroke-width="3" stroke-linejoin="round"/>')
+
+    out.append(f'<g font-family="{MONO}" font-size="22" font-weight="bold" text-anchor="middle" dominant-baseline="central">')
+
+    def label(x, y, gate, centre):
+        out.append(f'<text x="{x:.1f}" y="{y:.1f}" fill="{PAPER if fills[centre] else INK}">{gate}</text>')
+    for i, (a, b) in enumerate(PENTA_UPPER):
+        dx = (i - 1) * gap
+        label(cx + dx, y_t + hh - 20, a, "throat")
+        label(cx + dx, g_edge(dx, -1) + 24, b, "g")
+    for i, (a, b) in enumerate(PENTA_LOWER):
+        dx = (i - 1) * gap
+        label(cx + dx, g_edge(dx, 1) - 24, a, "g")
+        label(cx + dx, y_s - hh + 20, b, "sacral")
+    out.append("</g>")
+    return out
+
+
 def svg(w, h, label, body):
     return "\n".join([f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{label}">',
                       f'<rect width="{w}" height="{h}" fill="{PAPER}"/>', *body, "</svg>", ""])
@@ -171,8 +225,8 @@ def plates():
     return {
         "hd-self.svg": svg(800, 600, "The BodyGraph: nine centers and the channels between them",
                            bodygraph(400 - 200 * 0.97, 8, 0.97)),
-        "hd-other.svg": svg(800, 600, "The Mandala: the 64 gates around the zodiac",
-                            mandala(400, 300, 285)),
+        "hd-other.svg": svg(800, 600, "The Penta: the throat, G and sacral centers and the six channels between them",
+                            penta()),
         "hd-cosmos.svg": svg(800, 600, "The BodyGraph inside the Mandala",
                              mandala(400, 300, 285, lit) + bodygraph(400 - 200 * 0.56, 300 - 307 * 0.56, 0.56, 30)),
     }
