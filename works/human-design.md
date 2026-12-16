@@ -49,15 +49,15 @@ In this school, we approach Human Design as a psychotechnology: a symbolic pract
 
 Through drawing, reading, conversation, research and personal experimentation, we learn both the language of Human Design and the intellectual and esoteric traditions from which it draws.
 
-Each foundational module consists of four weekly 90-minute seminars at Libelulala in Woodstock, accompanied by original study materials, drawing practices and an extensive research bibliography. Tuition is $500 per module.
+Each foundational module consists of four weekly 90-minute seminars at Libelulala in Woodstock, accompanied by original study materials, drawing practices and an extensive research bibliography.
 
 ## I. Self: Reading Yourself
 
-Constructing the BodyGraph and exploring the architecture of the individual, conditioning and authority. Four Saturdays from January 23, 2027, 1:30 to 3 pm. [Module I](foundation/)
+Reading the BodyGraph and exploring the architecture of the individual, conditioning and authority. Four Saturdays from January 23, 2027, 1:30 to 3 pm. [Module I](foundation/)
 
 ## II. Other: Reading Others
 
-Constructing the Mandala and cultivating the art of interpretation, relationship and reading. Dates to follow.
+Reading the Penta and the WA and cultivating the art of interpretation, relationship and reading. Dates to follow.
 
 ## III. Cosmos: Going Deep
 
