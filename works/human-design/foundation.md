@@ -51,9 +51,13 @@ Learn to read your own Human Design chart, understand the nine centers, and expl
 
 ## Each class
 
-We sit around one table. Each session starts with drawing: you build your chart by hand, a piece at a time, so the shapes become yours. Then we talk through what you drew, read a few charts together, and I give you one small thing to watch for during the week. The next session opens with what you noticed.
+The aim of Module I is to learn to read your own chart and to develop the knowledge and vocabulary to continue your study of Human Design.
 
-Everyone gets a workbook. It has the blank charts we draw on, notes for each session, the weekly experiments and a reading list, so you can keep going after the class ends.
+Each class will begin with a short lecture introducing the concepts for that week, their origins and their place within the Human Design system. We will then work with these concepts through drawing, diagramming, reading charts and working in pairs. We might compare the same center across several charts, interview one another about our experiences or trace the connections between different parts of the BodyGraph. There will be time for questions and discussion.
+
+At the end of each class, I will introduce an experiment for the coming week. We will begin the following class by sharing our observations.
+
+Everyone will receive a workbook, a chart reference manual and a bibliography for further study.
 
 ## Week 1: Intro to Human Design and the BodyGraph
 
