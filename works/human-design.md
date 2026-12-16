@@ -49,7 +49,7 @@ In this course, we approach Human Design as a psychotechnology: a symbolic pract
 
 Through drawing, reading, conversation, research and personal experimentation, we learn both the language of Human Design and the intellectual and esoteric traditions from which it draws.
 
-Each foundational module consists of four weekly 90-minute seminars at Libelulala in Woodstock, accompanied by original study materials, drawing practices and an extensive research bibliography.
+Each module consists of four 90-minute group classes and a one-hour private tutorial, offering an opportunity to deepen your understanding of the material through the study of your own chart.
 
 ## I. Self: Reading Yourself
 
