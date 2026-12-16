@@ -2,7 +2,7 @@
 slug = "human-design"
 section = "classes"
 title = "The Psychotechnology of Human Design"
-sub = "A school of self, other and cosmos"
+sub = "An inquiry into self, other and cosmos"
 year = "2027"
 medium = "class"
 venue = "Libelulala, Woodstock, New York"
@@ -45,7 +45,7 @@ url = "mailto:eon@eonmeridian.com?subject=Human%20Design"
 +++
 Human Design is an extraordinary synthesis of astrology, the I Ching, subtle-body traditions and modern cosmological speculation.
 
-In this school, we approach Human Design as a psychotechnology: a symbolic practice through which we investigate ourselves, our relationships and the architecture of life.
+In this course, we approach Human Design as a psychotechnology: a symbolic practice through which we investigate ourselves, our relationships and the architecture of life.
 
 Through drawing, reading, conversation, research and personal experimentation, we learn both the language of Human Design and the intellectual and esoteric traditions from which it draws.
 
