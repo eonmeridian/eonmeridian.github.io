@@ -15,7 +15,7 @@ caption = "Self: the BodyGraph"
 
 [[side]]
 label = "When"
-value = "Four Saturdays<br>Jan 23, 30, Feb 6, 13, 2027<br>1:30 to 3 pm"
+value = "Four Saturdays<br>Jan 23, 30, Feb 6, 13, 2027<br>1:30 to 3 pm<br>One-hour private tutorial"
 
 [[side]]
 label = "Where"
@@ -23,7 +23,7 @@ value = "Libelulala, Woodstock<br>An in-person small group"
 
 [[side]]
 label = "Tuition"
-value = "$500, workbook included<br>Refundable up to Jan 22"
+value = "$500, workbook and private tutorial included<br>Refundable up to Jan 22"
 
 [[side]]
 label = "Bring"
@@ -58,6 +58,10 @@ Each class will begin with a short lecture introducing the concepts for that wee
 At the end of each class, I will introduce an experiment for the coming week. We will begin the following class by sharing our observations.
 
 Everyone will receive a workbook, a chart reference manual and a bibliography for further study.
+
+## Private tutorial
+
+Module I includes a one-hour private tutorial, offering an opportunity to deepen your understanding of the material through the study of your own chart.
 
 ## Week 1: Introduction to Human Design and the BodyGraph
 
