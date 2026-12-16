@@ -19,7 +19,7 @@ value = "Four Saturdays<br>Jan 23, 30, Feb 6, 13, 2027<br>1:30 to 3 pm"
 
 [[side]]
 label = "Where"
-value = "Libelulala, Woodstock<br>In person, a small group"
+value = "Libelulala, Woodstock<br>An in-person small group"
 
 [[side]]
 label = "Tuition"

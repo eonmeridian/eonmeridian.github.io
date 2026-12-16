@@ -25,7 +25,7 @@ caption = "Cosmos: the BodyGraph in the Mandala"
 
 [[side]]
 label = "Where"
-value = "Libelulala, Woodstock<br>In person, a small group"
+value = "Libelulala, Woodstock<br>An in-person small group"
 
 [[side]]
 label = "Module I"
